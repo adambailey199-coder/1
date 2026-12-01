@@ -20,7 +20,9 @@ class ClampTests(unittest.TestCase):
         self.assertEqual(clamp(5, -7, 4), 4)
 
     def test_equal_bounds(self):
-        self.assertEqual(clamp(2, 2, 2), 2)
+        for value in (1, 2, 3):
+            with self.subTest(value=value):
+                self.assertEqual(clamp(value, 2, 2), 2)
 
 
 if __name__ == "__main__":
